@@ -47,6 +47,22 @@ window.CONTENT = {
         { icon: "🐧", h: "Linux", chip: "frei", p: "Ein freies Betriebssystem, das viele Menschen gemeinsam entwickeln. Sein Maskottchen ist der Pinguin Tux." }
       ] },
       { merke: "Windows, macOS und Linux gehören zur Software. Sie sind Betriebssysteme." }
+    ] },
+    { id: "F", route: "zehnfinger", name: "10-Finger-Schreiben", title: "10-Finger-Schreiben", nav: "10-Finger", icon: "⌨️", train: 1, lern: [
+      { h: "Warum 10-Finger-Schreiben?", p: "Wenn du alle zehn Finger benutzt und nicht auf die Tastatur schaust, schreibst du schneller und machst weniger Fehler. Dazu braucht man etwas Übung. Jeden Tag ein paar Minuten reichen." },
+      { merke: "Das echte Schreiben lernst du an einer richtigen Computer-Tastatur. Die App hilft dir beim Merken und Üben." },
+      { h: "Die richtige Haltung", items: [
+        { icon: "🪑", h: "Sitzen", p: "Gerade sitzen, die Füße stehen auf dem Boden, die Unterarme sind locker." },
+        { icon: "👀", h: "Blick", p: "Schau auf den Bildschirm oder auf die Vorlage, nicht auf die Tastatur." },
+        { icon: "✋", h: "Hände", p: "Die Handgelenke sind locker, die Finger leicht gekrümmt." }
+      ] },
+      { h: "Grundstellung", items: [
+        { icon: "🤚", h: "Linke Hand", p: "Kleiner Finger auf <b>A</b>, Ringfinger auf <b>S</b>, Mittelfinger auf <b>D</b>, Zeigefinger auf <b>F</b>." },
+        { icon: "✋", h: "Rechte Hand", p: "Zeigefinger auf <b>J</b>, Mittelfinger auf <b>K</b>, Ringfinger auf <b>L</b>, kleiner Finger auf <b>Ö</b>." },
+        { icon: "👍", h: "Daumen", p: "Beide Daumen liegen auf der Leertaste. Du tippst sie mit einem Daumen." }
+      ] },
+      { kb: 1 },
+      { merke: "Auf F und J spürst du kleine Erhebungen. Daran findest du die Grundstellung ohne hinzuschauen. Nach jedem Anschlag geht der Finger zurück." }
     ] }
   ],
 
@@ -69,7 +85,10 @@ window.CONTENT = {
     { u: "B", q: "Betriebssystem von Apple für Mac-Computer", a: "macOS|Mac OS" },
     { u: "B", q: "Freies Betriebssystem mit dem Pinguin Tux als Maskottchen", a: "Linux" },
     { u: "B", q: "Diese Firma stellt Windows her.", a: "Microsoft" },
-    { u: "B", q: "Diese Firma stellt macOS her.", a: "Apple" }
+    { u: "B", q: "Diese Firma stellt macOS her.", a: "Apple" },
+    { u: "F", q: "So heißt die Ausgangsposition der Finger auf den Tasten ASDF und JKLÖ.", a: "Grundstellung" },
+    { u: "F", q: "Mit dieser Taste schreibst du Leerzeichen. Du tippst sie mit dem Daumen.", a: "Leertaste" },
+    { u: "F", q: "Welche Finger liegen in der Grundstellung auf der Leertaste?", a: "Daumen" }
   ],
 
   /* Quiz (Multiple Choice): wrong = falsche Antworten */
@@ -103,7 +122,22 @@ window.CONTENT = {
     { u: "B", q: "Zu welcher Gruppe gehören Windows, macOS und Linux?", a: "Betriebssysteme", wrong: ["Programmiersprachen", "Anwenderprogramme"] },
     { u: "B", q: "Welche Firma stellt macOS her?", a: "Apple", wrong: ["Microsoft", "Samsung"] },
     { u: "B", q: "Wahr oder falsch: Linux gehört einer einzigen Firma.", a: "Falsch", wrong: ["Wahr"], e: "Linux wird von vielen Menschen gemeinsam entwickelt." },
-    { u: "B", q: "Welches Betriebssystem ist auf PCs und Laptops am weitesten verbreitet?", a: "Windows", wrong: ["macOS", "Linux"] }
+    { u: "B", q: "Welches Betriebssystem ist auf PCs und Laptops am weitesten verbreitet?", a: "Windows", wrong: ["macOS", "Linux"] },
+    { u: "F", q: "Auf welcher Taste liegt der linke Zeigefinger in der Grundstellung?", a: "F", wrong: ["A","D"] },
+    { u: "F", q: "Auf welcher Taste liegt der rechte Zeigefinger in der Grundstellung?", a: "J", wrong: ["K","H"] },
+    { u: "F", q: "An welchen Tasten fühlst du kleine Erhebungen?", a: "An F und J", wrong: ["An A und Ö","An Q und P"] },
+    { u: "F", q: "Welcher Finger drückt die Leertaste?", a: "Der Daumen", wrong: ["Der Zeigefinger","Der kleine Finger"] },
+    { u: "F", q: "Welche Tasten gehören zur Grundstellung der linken Hand?", a: "A S D F", wrong: ["Q W E R","Y X C V"] },
+    { u: "F", q: "Welche Tasten gehören zur Grundstellung der rechten Hand?", a: "J K L Ö", wrong: ["U I O P","N M , ."] },
+    { u: "F", q: "Mit welchem Finger tippst du die Taste D?", a: "Linker Mittelfinger", wrong: ["Linker Ringfinger","Linker Zeigefinger"] },
+    { u: "F", q: "Mit welchem Finger tippst du die Taste L?", a: "Rechter Ringfinger", wrong: ["Rechter Mittelfinger","Rechter kleiner Finger"] },
+    { u: "F", q: "Mit welchem Finger tippst du die Taste A?", a: "Linker kleiner Finger", wrong: ["Linker Ringfinger","Linker Zeigefinger"] },
+    { u: "F", q: "Mit welchem Finger tippst du die Taste E?", a: "Linker Mittelfinger", wrong: ["Linker Zeigefinger","Rechter Mittelfinger"] },
+    { u: "F", q: "Mit welchem Finger tippst du die Taste U?", a: "Rechter Zeigefinger", wrong: ["Rechter Mittelfinger","Linker Zeigefinger"] },
+    { u: "F", q: "Mit welchem Finger tippst du die Taste T?", a: "Linker Zeigefinger", wrong: ["Linker Mittelfinger","Rechter Zeigefinger"] },
+    { u: "F", q: "Mit welchem Finger tippst du die Taste P?", a: "Rechter kleiner Finger", wrong: ["Rechter Ringfinger","Rechter Mittelfinger"] },
+    { u: "F", q: "Wohin schaust du beim 10-Finger-Schreiben?", a: "Auf den Bildschirm oder die Vorlage", wrong: ["Auf die Tastatur","Auf die Finger"] },
+    { u: "F", q: "Wahr oder falsch: Beim 10-Finger-Schreiben benutzt man alle zehn Finger.", a: "Wahr", wrong: ["Falsch"] }
   ],
 
   /* Lückentexte: ___ = Lücke */
@@ -127,6 +161,24 @@ window.CONTENT = {
     { u: "B", q: "Windows, macOS und Linux sind ___.", a: "Betriebssysteme" },
     { u: "B", q: "Ein Betriebssystem steuert die ___ des Computers.", a: "Hardware" },
     { u: "B", q: "macOS wird von der Firma ___ hergestellt.", a: "Apple" },
-    { u: "B", q: "Windows stammt von der Firma ___.", a: "Microsoft" }
+    { u: "B", q: "Windows stammt von der Firma ___.", a: "Microsoft" },
+    { u: "F", q: "Die Finger liegen in der ___ auf den Tasten ASDF und JKLÖ.", a: "Grundstellung" },
+    { u: "F", q: "Die Daumen liegen auf der ___.", a: "Leertaste" },
+    { u: "F", q: "Der linke Zeigefinger liegt auf der Taste ___.", a: "F" },
+    { u: "F", q: "Der rechte Zeigefinger liegt auf der Taste ___.", a: "J" },
+    { u: "F", q: "Beim 10-Finger-Schreiben schaut man nicht auf die ___.", a: "Tastatur" },
+    { u: "F", q: "Mit dem linken Mittelfinger tippt man in der Grundreihe die Taste ___.", a: "D" }
+  ],
+
+  /* Tipp-Training: k = erlaubte Buchstaben, nw = neue Buchstaben (kommen häufiger vor), words = echte Wörter */
+  lessons: [
+    { h: "Grundreihe: A S D F  J K L Ö", k: "asdfjklö", nw: "" },
+    { h: "Neu: G und H", k: "asdfjklögh", nw: "gh" },
+    { h: "Neu: E und I", k: "asdfjklöghei", nw: "ei" },
+    { h: "Neu: R und U", k: "asdfjklögheiru", nw: "ru" },
+    { h: "Neu: T und Z", k: "asdfjklögheirutz", nw: "tz" },
+    { h: "Neu: O, N und M", k: "asdfjklögheirutzonm", nw: "onm" },
+    { h: "Neu: W, C und P", k: "asdfjklögheirutzonmwcp", nw: "wcp" },
+    { h: "Wörter aus der Informatik", words: ["tastatur", "maus", "bildschirm", "drucker", "kabel", "laufwerk", "hardware", "software", "programm", "daten", "windows", "linux", "apple", "prozessor", "speicher", "computer", "datei", "ordner", "fenster"] }
   ]
 };

@@ -141,12 +141,13 @@ function go(u, k) {
 }
 function hardGo() { start(wpick(allT().filter(t => ws(tkey(t)).bad > ws(tkey(t)).ok), 10).map(termQ), "Schwierige Begriffe", { back: "fortschritt" }); }
 function toggleUnit(u) { S.sel = S.sel.includes(u) ? S.sel.filter(x => x != u) : [...S.sel, u]; if (!S.sel.length) S.sel = [u]; save(); render(); }
-const block = b => b.merke ? `<div class="card merke">💡 ${b.merke}</div>` : b.items
+const block = b => b.kb ? kbBlock() : b.merke ? `<div class="card merke">💡 ${b.merke}</div>` : b.items
   ? `<h2>${b.h}</h2>` + b.items.map(i => `<div class="card item" style="margin-left:${(i.lvl || 0) * 16}px"><span class="ic">${i.icon}</span><div><b>${i.h}</b>${i.chip ? ` <span class="chip">${i.chip}</span>` : ""}<div>${i.p}</div></div></div>`).join("")
   : `<div class="card"><b>${b.h}</b><p>${b.p}</p></div>`;
 function topic(t) {
   const m = SUB[t.id] || "lern", b = (k, l) => `<button class="${m == k ? "on" : ""}" onclick="SUB.${t.id}='${k}';render()">${l}</button>`;
-  const h = `<h1>${t.icon} ${t.nav ? t.nav : esc(t.name)}</h1><div class="seg">${b("lern", "📖 Lernen")}${b("ueben", "🎯 Üben")}</div>`;
+  const h = `<h1>${t.icon} ${t.title || t.nav || esc(t.name)}</h1><div class="seg">${b("lern", "📖 Lernen")}${b("ueben", "🎯 Üben")}${t.train ? b("train", "⌨️ Training") : ""}</div>`;
+  if (m == "train") return h + train();
   if (m == "lern") return h + t.lern.map(block).join("");
   const n = { mc: C.quiz.filter(x => x.u == t.id).length, tip: allT().filter(x => x.u == t.id).length, fill: C.fill.filter(x => x.u == t.id).length };
   const o = (k, i, l, d) => `<button class="opt" onclick="go('${t.id}','${k}')"><b>${i} ${l}</b><br><span class="mu">${d}${n[k] != null ? " · " + n[k] + " Aufgaben" : ""}</span></button>`;
@@ -214,6 +215,52 @@ function fehler() {
   h += `<div class="card"><b>Begriffe</b><p class="mu">${hw ? hw + " Begriffe, die noch nicht sicher sind" : "Keine unsicheren Begriffe."}</p>${hw ? `<button class="p" onclick="hardGo()">Begriffe üben</button>` : ""}</div>`;
   return h;
 }
+
+/* ---------- 10-Finger: Tastatur-Bild und Tipp-Training ---------- */
+const FING = { lp: ["linker kleiner Finger", "#f7b6c8"], lr: ["linker Ringfinger", "#f9d38b"], lm: ["linker Mittelfinger", "#b8e3a2"], li: ["linker Zeigefinger", "#9fd3f5"], ri: ["rechter Zeigefinger", "#9fd3f5"], rm: ["rechter Mittelfinger", "#b8e3a2"], rr: ["rechter Ringfinger", "#f9d38b"], rp: ["rechter kleiner Finger", "#f7b6c8"], th: ["Daumen", "#d9c7f2"] };
+const FM = { " ": "th" };
+[["lp", "qay"], ["lr", "wsx"], ["lm", "edc"], ["li", "rfvtgb"], ["ri", "zhnujm"], ["rm", "ik,"], ["rr", "ol."], ["rp", "pöäü"]].forEach(([f, k]) => [...k].forEach(c => { FM[c] = f; }));
+const KR = ["qwertzuiopü", "asdfghjklöä", "yxcvbnm,."];
+function kbFig(nx, tap) {
+  const row = (r, c) => `<div class="kr ${c}">` + [...r].map(k => `<span class="key${"fj".includes(k) ? " fj" : ""}${k == nx ? " nx" : ""}" style="background:${FING[FM[k]][1]}"${tap ? ` onclick="kbInfo('${k}')"` : ""}>${k.toUpperCase()}</span>`).join("") + `</div>`;
+  return `<div class="kb">${row(KR[0], "")}${row(KR[1], "r2")}${row(KR[2], "r3")}<div class="kr r4"><span class="key sp${nx == " " ? " nx" : ""}" style="background:${FING.th[1]}"${tap ? ` onclick="kbInfo(' ')"` : ""}>Leertaste</span></div></div>`;
+}
+function kbInfo(k) { $("#kbinfo").innerHTML = `<b>${k == " " ? "Leertaste" : k.toUpperCase()}</b> → ${FING[FM[k]][0]}`; }
+const kbBlock = () => `<div class="card"><b>Welcher Finger drückt welche Taste?</b>${kbFig("", 1)}<p id="kbinfo">Tippe eine Taste an.</p><div class="leg">${[["kleiner Finger", "lp"], ["Ringfinger", "lr"], ["Mittelfinger", "lm"], ["Zeigefinger", "li"], ["Daumen", "th"]].map(a => `<span class="chip" style="background:${FING[a[1]][1]};color:#1b1b1b">${a[0]}</span>`).join(" ")}</div></div>`;
+let TR = null;
+function train() {
+  if (TR && TR.fin) return trDone();
+  if (TR) return trView();
+  const best = S.tr || {};
+  return `<div class="card"><b>Tipp-Training</b><p>Tippe die Zeile mit allen zehn Fingern. Nur die richtige Taste bringt dich weiter, falsche Tasten zählen als Fehler. Am besten an einer echten Tastatur.</p></div>` + C.lessons.map((L, i) => `<button class="opt" onclick="trStart(${i})"><b>${i + 1}. ${L.h}</b>${best[i] ? `<br><span class="mu">Beste: ${best[i].cpm} Anschläge/Min · ${best[i].acc} % richtig</span>` : ""}</button>`).join("");
+}
+function genLine(L) {
+  const r = a => a[Math.floor(Math.random() * a.length)];
+  if (L.words) return sh(L.words).slice(0, 5).join(" ");
+  const out = []; let len = 0;
+  while (len < 34) { let g = ""; const n = 3 + Math.floor(Math.random() * 3); for (let j = 0; j < n; j++) g += L.nw && Math.random() < .5 ? r([...L.nw]) : r([...L.k]); out.push(g); len += n + 1; }
+  return out.join(" ");
+}
+function trStart(i) { TR = { i, t: genLine(C.lessons[i]), pos: 0, err: 0, t0: 0, kb: true }; render(); const e = $("#tin"); if (e) e.focus(); }
+const trTxt = () => [...TR.t].map((c, i) => `<span class="${i < TR.pos ? "ok" : i == TR.pos ? "cur" : ""}">${c}</span>`).join("");
+const trInfo = () => { const c = TR.t[TR.pos]; return `Nächste Taste: <b>${c == " " ? "Leertaste" : c.toUpperCase()}</b> · ${FING[FM[c]][0]} · Fehler: ${TR.err}`; };
+function trView() {
+  return `<div class="card"><div id="tgt" class="tgt">${trTxt()}</div><input id="tin" class="tin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Hier tippen …" oninput="trIn(this)"><p id="trs" class="mu">${trInfo()}</p></div><div id="kbw">${TR.kb ? kbFig(TR.t[TR.pos]) : ""}</div><button onclick="TR.kb=!TR.kb;$('#kbw').innerHTML=TR.kb?kbFig(TR.t[TR.pos]):''">⌨️ Tastatur zeigen/verstecken</button><button onclick="TR=null;render()">Abbrechen</button>`;
+}
+function trIn(el) {
+  const v = el.value; el.value = "";
+  for (const ch of v) { if (TR.pos >= TR.t.length) break; if (!TR.t0) TR.t0 = Date.now(); if (ch.toLowerCase() == TR.t[TR.pos]) TR.pos++; else TR.err++; }
+  if (TR.pos >= TR.t.length) return trFin();
+  $("#tgt").innerHTML = trTxt(); $("#trs").innerHTML = trInfo(); if (TR.kb) $("#kbw").innerHTML = kbFig(TR.t[TR.pos]);
+}
+function trFin() {
+  const n = TR.t.length, sec = Math.max(1, (Date.now() - TR.t0) / 1000);
+  TR.cpm = Math.round(n / sec * 60); TR.acc = Math.round(n / (n + TR.err) * 100); TR.fin = 1;
+  TR.pts = TR.acc >= 95 ? 15 : TR.acc >= 85 ? 10 : 5; S.pts += TR.pts;
+  S.tr = S.tr || {}; const b = S.tr[TR.i]; if (!b || TR.acc > b.acc || (TR.acc == b.acc && TR.cpm > b.cpm)) S.tr[TR.i] = { cpm: TR.cpm, acc: TR.acc };
+  save(); render();
+}
+const trDone = () => `<div class="card"><h2>Geschafft! 🎉</h2><div class="big">${TR.cpm} Anschläge pro Minute</div><p>${TR.acc} % richtig · ${TR.err} Fehler · +${TR.pts} Punkte</p></div><button class="p" onclick="trStart(TR.i)">Nochmal</button>${TR.i < C.lessons.length - 1 ? `<button class="p" onclick="trStart(TR.i+1)">Nächste Lektion</button>` : ""}<button onclick="TR=null;render()">Zur Auswahl</button>`;
 
 /* ---------- 6. Einstellungen: Aussehen, Vorlesen, Sicherung, eigene Begriffe ---------- */
 function setSet(k, v, nr) { S.set[k] = k == "rate" ? parseFloat(v) : v; save(); applyTheme(); if (!nr) render(); }
