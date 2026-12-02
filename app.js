@@ -111,7 +111,7 @@ function errGo(n) { start(sh(S.err || []).slice(0, n).map(it => ({ ...it, opts: 
 
 const TOP = C.topics, SUB = {}, ROUTE = {};
 TOP.forEach(t => { ROUTE[t.route] = t; });
-const NAV = [["home", "Start", "🏠"]].concat(TOP.map(t => [t.route, t.nav || esc(t.name), t.icon]), [["test", "Test", "🏆"], ["fortschritt", "Fortschritt", "📈"]]);
+const NAV = [["home", "Start", "🏠"]].concat(TOP.map(t => [t.route, t.nav || esc(t.name), t.icon]), [["test", "Test", "🏆"], ["fortschritt", "Fortschritt", "📈"], ["einstellungen", "Einstel&shy;lungen", "⚙️"]]);
 function render() {
   const v = location.hash.slice(1) || "home", cur = v == "quiz" && Q ? Q.o.back : v;
   $("#nav").innerHTML = NAV.map(n => `<a href="#${n[0]}" class="${n[0] == cur ? "on" : ""}"><b>${n[2]}</b>${n[1]}</a>`).join("");
