@@ -55,7 +55,7 @@ function accepts(list, v) {
 let Q = null, V = { unit: "all", w: null, res: null, last: null };
 function rec(keys, g) {                                     // Statistik je Unit/Thema + Punkte
   [].concat(keys).forEach(k => { S.st[k] = S.st[k] || [0, 0]; S.st[k][g ? 0 : 1]++; });
-  if (g) S.pts += 10;
+  if (g) { S.pts += 10; FD.record(10); }
   save();
 }
 const mcQ = x => ({ q: x.q, a: x.a, opts: sh([x.a].concat(x.wrong || [])), e: x.e || "",
@@ -197,7 +197,7 @@ function startTest(n) {
 function fortschritt() {
   const rows = Object.entries(S.st).sort();
   const hard = allT().filter(t => ws(tkey(t)).bad > ws(tkey(t)).ok).sort((a, b) => (ws(tkey(b)).bad - ws(tkey(b)).ok) - (ws(tkey(a)).bad - ws(tkey(a)).ok)).slice(0, 10);
-  let h = `<h1>Fortschritt</h1><div class="card"><div class="big">${S.pts} Punkte</div></div><h2>Pro Thema und Aufgabenart</h2>`;
+  let h = `<h1>Fortschritt</h1>${FD.card()}<h2>Pro Thema und Aufgabenart</h2>`;
   if (!rows.length) h += `<p class="mu">Noch nichts geübt – los geht’s!</p>`;
   rows.forEach(([k, [o, b]]) => {
     const p = Math.round(o / (o + b) * 100), name = k.indexOf("t:") == 0 ? "Aufgabenart: " + k.slice(2) : (UNAME[k] || k);
@@ -256,7 +256,7 @@ function trIn(el) {
 function trFin() {
   const n = TR.t.length, sec = Math.max(1, (Date.now() - TR.t0) / 1000);
   TR.cpm = Math.round(n / sec * 60); TR.acc = Math.round(n / (n + TR.err) * 100); TR.fin = 1;
-  TR.pts = TR.acc >= 95 ? 15 : TR.acc >= 85 ? 10 : 5; S.pts += TR.pts;
+  TR.pts = TR.acc >= 95 ? 15 : TR.acc >= 85 ? 10 : 5; S.pts += TR.pts; FD.record(TR.pts);
   S.tr = S.tr || {}; const b = S.tr[TR.i]; if (!b || TR.acc > b.acc || (TR.acc == b.acc && TR.cpm > b.cpm)) S.tr[TR.i] = { cpm: TR.cpm, acc: TR.acc };
   save(); render();
 }

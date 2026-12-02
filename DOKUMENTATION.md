@@ -5,6 +5,7 @@
 - `units` heißt jetzt `topics` (`id`, `route`, `name`, `nav`, `icon`, `lern`). Jeder Eintrag in `terms`, `quiz`, `fill` hat `u` = Themen-id (`H`, `S`, `B`). Seitenzahlen (`p`) und „Hören“/Vorlesen gibt es nicht mehr.
 - Jedes Thema hat **Lernen** (Karten aus `lern`: `{h,p}`, `{h,items:[{icon,h,chip,p,lvl}]}`, `{merke}`) und **Üben** (Quiz, Antworten tippen, Lückentexte, gemischt).
 - 10-Finger: Thema `F` mit `train: 1` (Reiter Lernen/Üben/Training). Tastatur-Bild und Training stehen in `app.js` (Abschnitt „10-Finger“), die Lektionen in `content.js` unter `lessons`.
+- Fortschritts-Diagramm (Stand 0.2612): Dateien `fortschritt-diagramm.js/.css`, Punkte werden in `rec()` und im 10-Finger-Training mit `FD.record()` mitgeschrieben, Karte im Reiter Fortschritt = `FD.card()`. Auszeichnungen am Ende von `content.js` (`FD.cfg.awards`): Anfänger, Klick-Entdecker, Tasten-Flitzer, Computer-Profi, Programmierexperte (100/250/500/1000/1500).
 - Neues Foto = neue Einträge in `content.js` ergänzen, `V` in `sw.js` hochzählen, Dateien auf GitHub ersetzen.
 
 ---

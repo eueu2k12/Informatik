@@ -7,7 +7,7 @@ window.CONTENT = {
     title: "Informatik Trainer",
     child: "Mia",
     line: "Klasse 5 · Informatik",
-    version: "Version 0.2611",
+    version: "Version 0.2612",
     copyright: "Copyright by Patrick Uhle",
     storageKey: "informatik",   // EINDEUTIG pro App (Lernstand)
     merke: "Ein Computer besteht aus <b>Hardware</b> (kann man anfassen) und <b>Software</b> (Daten und Programme)."
@@ -182,3 +182,5 @@ window.CONTENT = {
     { h: "Wörter aus der Informatik", words: ["tastatur", "maus", "bildschirm", "drucker", "kabel", "laufwerk", "hardware", "software", "programm", "daten", "windows", "linux", "apple", "prozessor", "speicher", "computer", "datei", "ordner", "fenster"] }
   ]
 };
+
+FD.cfg.awards = [[100, "Anfänger", "🌱"], [250, "Klick-Entdecker", "🖱️"], [500, "Tasten-Flitzer", "⌨️"], [1000, "Computer-Profi", "💻"], [1500, "Programmierexperte", "🏆"]];
